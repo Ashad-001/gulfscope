@@ -1,6 +1,16 @@
 # GulfScope
 
-Investigate historical air temperature and precipitation in Bahrain using NASA POWER MERRA-2 reanalysis from 1981–2025.
+How much has Bahrain warmed since 1981? GulfScope lets you compare annual temperature and precipitation records for Bahrain, Riyadh and Muscat using NASA POWER data from 1981–2025.
+
+## What the Bahrain data shows
+
+Across 540 months, annual mean air temperature at the sampled grid cell rose by an estimated **0.425 °C per decade**. The precipitation analysis found no statistically significant trend. These estimates describe the selected grid cell and cannot establish what caused the changes.
+
+[Inspect the results and confidence intervals](docs/ANALYSIS_RESULTS.md) · [Reproduce the analysis](docs/ANALYSIS_METHOD.md) · [Follow the demo](docs/DEMO_WALKTHROUGH.md)
+
+## How it works
+
+The build validates stored NASA data against its manifest before generating the public datasets. The Next.js and TypeScript interface uses Recharts for annual trends and MapLibre for geographic context. See the [data contract](docs/ARCHITECTURE.md) for validation details.
 
 ## Run locally
 
