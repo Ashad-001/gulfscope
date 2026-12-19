@@ -36,3 +36,9 @@ Open [GulfScope](http://localhost:3000). For production verification, run `npm t
 3. Keep **Next.js** as the framework, the repository root as the root directory, and select Node.js 22.x in project settings. Set **Build Command** to `npm run build` and leave **Output Directory** and **Environment Variables** at their defaults. Deploy `master` as the production branch.
 4. Open the production domain from **Deployments** or **Settings → Domains** in a signed-out browser. The stable production domain should be public. Preview protection can remain in place.
 5. Check `/investigate`, map tiles and all three endpoints `/api/studies/bahrain`, `/api/studies/riyadh`, and `/api/studies/muscat`. Each endpoint should return 540 months and 45 years. Add the public production URL to the submission after verification.
+
+## License
+
+GulfScope’s original source code is available under the [MIT License](LICENSE).
+
+The license covers the code only. It excludes NASA POWER data and derived datasets, OpenStreetMap tiles, the orbital illustration, and third-party dependencies. See [Submission references](docs/SUBMISSION_REFERENCES.md) for sources and attribution. Third-party materials retain their respective terms.
