@@ -1,0 +1,65 @@
+.earth-region { display: grid; justify-items: center; }
+.earth-scene { position: relative; width: 100%; aspect-ratio: 1; }
+.earth-scene > img { display: block; width: 100%; height: auto; transform: scale(.899); }
+.earth-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.earth-scene[data-earth-ready="true"] .earth-canvas { opacity: 1; transition: opacity 950ms ease-out; }
+.earth-scene[data-earth-ready="true"] > img { opacity: 0; transition: opacity 950ms ease-out; }
+.earth-interaction {
+  position: absolute; inset: 8.33%; border: 0; border-radius: 50%;
+  touch-action: pan-y pinch-zoom; cursor: grab; user-select: none;
+}
+.earth-interaction:active { cursor: grabbing; }
+.earth-interaction:focus-visible { outline-offset: 6px; }
+.earth-motion-slot { min-height: 1.55em; text-align: center; font-size: var(--editorial-text-label); }
+
+.annual-trace { min-width: 0; color: var(--editorial-signal); }
+.annual-trace svg { display: block; width: 100%; height: clamp(126px, 17vw, 234px); }
+.annual-trace.compact svg { height: 65px; }
+.trace-line, .trace-cursor, .trace-grid { fill: none; vector-effect: non-scaling-stroke; }
+.trace-grid { stroke: var(--editorial-divider); }
+.trace-cursor { stroke: currentColor; stroke-dasharray: 3 4; }
+.trace-line { stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.trace-controls input { display: block; width: 100%; height: var(--editorial-target); accent-color: var(--editorial-signal); cursor: pointer; }
+.trace-labels { display: flex; justify-content: space-between; align-items: center; gap: var(--editorial-space-2); font-size: var(--editorial-text-label); font-variant-numeric: tabular-nums; }
+.trace-labels output { font-weight: 700; text-align: center; }
+.mission-home { background: var(--mission-paper); color: var(--mission-ink); }
+.mission-opening,.mission-region,.mission-native-callout { background: var(--mission-night); color: var(--mission-paper); }
+.mission-opening { overflow: hidden; }
+.mission-opening-grid { display: grid; grid-template-columns: 42% 58%; align-items: center; min-height: clamp(500px, 53vw, 730px); }
+.mission-opening-copy { position: relative; z-index: 1; align-self: center; padding-block: 45px; }
+.mission-opening h1 { font: 500 clamp(5rem, 10.6vw, 10.4rem)/.83 var(--mission-serif); letter-spacing: -.065em; margin-block: 13px 28px; }
+.mission-opening h1 span { color: var(--mission-gold); }
+.mission-opening-copy p { max-width: 35ch; margin-bottom: 25px; color: #c5d5df; font-size: clamp(1rem,1.45vw,1.3rem); }
+.mission-globe { margin-inline: -7% -9%; min-width: 0; width: min(110%, 730px); }
+.mission-globe figcaption { text-align: center; color: #bbcdd8; font-size: .72rem; margin-bottom: 15px; }
+.mission-globe figcaption a { display: inline-block; padding-block: 10px; text-decoration: underline; }
+.earth-scene > img { clip-path: circle(46.3%); }
+.mission-region { padding-bottom: clamp(40px,7vw,100px); }
+.mission-chapter { border-top: 1px solid #566978; padding-block: clamp(26px, 6vw, 70px) 24px; }
+.mission-chapter .mission-meta,.mission-region .mission-site-index .mission-meta { color: var(--mission-sky); }
+.mission-home h2 { font: 500 clamp(2.7rem,6.1vw,6.5rem)/.93 var(--mission-serif); letter-spacing: -.045em; margin-block: 10px 12px; }
+.mission-chapter p,.mission-home header > p:not(.mission-slope) { max-width: 55ch; }
+.mission-region-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(18px,4vw,55px); }
+.mission-region-grid .mission-site-index a { border-color: #546572; }
+.mission-observation,.mission-records { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: clamp(22px,6vw,85px); padding-block: clamp(50px, 9vw, 127px); }
+.mission-observation .mission-slope { margin-block: 25px 7px; }
+.mission-figure { min-width: 0; border-top: 1px solid var(--mission-line); padding-top: 13px; }
+.mission-figure details { border-top: 1px solid var(--mission-line); margin-top: 16px; padding-top: 10px; }
+.mission-figure summary { min-height: 44px; align-content: center; }
+.mission-mini-trace { padding-block: 12px; }
+.mission-records { border-top: 1px solid var(--mission-line); }
+.mission-record-index a { border-color: var(--mission-line); }
+.mission-record-index a:hover { background: #eee8d8; }
+.mission-native-callout { padding-block: clamp(42px,7vw,95px); }
+.mission-native-callout p { margin-bottom: 22px; }
+@media(max-width: 700px) {
+  .mission-opening-grid { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .mission-opening-copy { padding-block: 40px 0; }
+  .mission-opening h1 { font-size: clamp(4.5rem, 14vw, 6.75rem); margin-bottom: 20px; }
+  .mission-globe { margin: -10px -2% 0; width: 104%; }
+  .mission-region-grid,.mission-observation,.mission-records { grid-template-columns: minmax(0,1fr); }
+}
+@media(prefers-reduced-motion: reduce) {
+  .earth-scene[data-earth-ready="true"] .earth-canvas, .earth-interaction, .earth-motion-slot { display: none; }
+  .earth-scene[data-earth-ready="true"] > img { opacity: 1; transition: none; }
+}

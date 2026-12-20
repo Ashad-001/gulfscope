@@ -1,0 +1,81 @@
+:root {
+  --gs-night: #0b0e14;
+  --gs-paper: #f4f3ef;
+  --gs-ink: #141820;
+  --gs-bone: #f2f3f5;
+  --gs-muted: #535b68;
+  --gs-line: #d5d6d8;
+  --gs-mint: #bdefcc;
+  --gs-chart-temperature: #286750;
+  --gs-chart-minimum: #65548b;
+  --gs-chart-precipitation: #176b86;
+  --gs-font: Inter, "Segoe UI", sans-serif;
+  --gs-space-1: 4px;
+  --gs-space-2: 8px;
+  --gs-space-3: 16px;
+  --gs-space-4: 24px;
+  --gs-space-5: 48px;
+  --gs-radius-control: 5px;
+  --gs-radius-section: 8px;
+  --gs-control-duration: 180ms;
+  --gs-view-duration: 280ms;
+  --gs-nav-foreground: var(--gs-bone);
+  --gs-nav-surface: var(--gs-night);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --gs-control-duration: 0ms;
+    --gs-view-duration: 0ms;
+  }
+}
+:root {
+  --wd-paper: #fafaf9;
+  --wd-surface: #ffffff;
+  --wd-ink: #17191c;
+  --wd-muted: #74777b;
+  --wd-secondary: #64676b;
+  --wd-control: #d9dcdf;
+  --wd-divider: #e9e9e6;
+  --wd-mean: #b47750;
+  --wd-minimum: #79709b;
+  --wd-precipitation: #54858a;
+}
+
+/* Editorial tokens coexist with the route-specific legacy palettes. */
+:root {
+  --editorial-paper: #f3f7fc;
+  --editorial-surface: #ffffff;
+  --editorial-pale-green: #e7f0fc;
+  --editorial-ink: #111e33;
+  --editorial-muted: #46566b;
+  --editorial-signal: #105bd8;
+  --editorial-divider: #c9d6e8;
+  --editorial-font-display: "Manrope", "Segoe UI", sans-serif;
+  --editorial-font-body: "Manrope", "Segoe UI", sans-serif;
+  --editorial-text-label: .75rem;
+  --editorial-text-small: .875rem;
+  --editorial-text-body: 1rem;
+  --editorial-text-heading: clamp(1.75rem, 1.35rem + 1.5vw, 3rem);
+  --editorial-text-display: clamp(2.5rem, 1.7rem + 3.6vw, 5.5rem);
+  --editorial-space-1: 4px;
+  --editorial-space-2: 8px;
+  --editorial-space-3: 16px;
+  --editorial-space-4: 24px;
+  --editorial-space-5: 40px;
+  --editorial-space-6: 64px;
+  --editorial-space-7: 96px;
+  --editorial-radius-control: 4px;
+  --editorial-radius-panel: 8px;
+  --editorial-gutter: clamp(24px, 6.1vw, 88px);
+  --editorial-content: 1264px;
+  --editorial-measure: 65ch;
+  --editorial-target: 44px;
+  --editorial-focus-color: var(--editorial-signal);
+  --editorial-focus-width: 2px;
+  --editorial-focus-offset: 4px;
+}
+
+@media (max-width: 570px) {
+  :root { --editorial-gutter: 24px; }
+}
